@@ -255,3 +255,10 @@ The HTTP check asks for admin credentials without printing the token. The stdio 
 - Gemini API access and quota are needed for AI features.
 - The policy search threshold still needs testing with real factory documents.
 - The chatbot only gives suggestions. A person must check them before making a purchase or approving materials for reuse.
+
+
+## Project Links
+
+- GitHub: https://github.com/evanatanzim/TrimLoop-AI
+- Live Website: https://trimloop-ai.onrender.com/
+- Swagger API: https://trimloop-ai.onrender.com/docs
