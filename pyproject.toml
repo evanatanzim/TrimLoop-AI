@@ -1,0 +1,32 @@
+[project]
+name = "trimloop-ai"
+version = "0.1.0"
+description = "Surplus garment accessories reuse assistant"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic-settings>=2.8,<3",
+    "email-validator>=2.2,<3",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "asyncpg>=0.30,<1",
+    "alembic>=1.15,<2",
+    "pgvector>=0.3.6,<1",
+    "numpy>=1.26,<3",
+    "httpx>=0.28,<1",
+    "PyJWT>=2.10,<3",
+    "argon2-cffi>=23.1,<26",
+    "python-multipart>=0.0.20,<1",
+    "mcp>=1.26,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.26,<2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

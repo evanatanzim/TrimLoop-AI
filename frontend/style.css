@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f4; color: #26332d; font-size: 15px; }
+header { background: #285744; color: white; padding: 18px max(18px, calc((100% - 1060px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+h1 { font-size: 25px; margin: 0 0 5px; } header p { margin: 0; font-size: 14px; }
+main { max-width: 1100px; padding: 18px; margin: auto; }
+section { background: white; border: 1px solid #dce3de; border-radius: 6px; padding: 18px; margin: 14px 0; }
+h2 { margin: 0 0 14px; font-size: 19px; } h3 { font-size: 17px; }
+.notice { padding: 12px; background: #e8eee9; border: 1px solid #dce3de; border-radius: 5px; }
+.columns, .fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+label { display: block; margin-bottom: 12px; font-size: 14px; }
+input, select, textarea { font: inherit; display: block; width: 100%; margin-top: 5px; padding: 9px; border: 1px solid #b8c5bb; border-radius: 4px; background: white; color: inherit; }
+textarea { min-height: 90px; resize: vertical; }
+button { font: inherit; padding: 9px 14px; background: #285744; color: white; border: 1px solid #285744; border-radius: 4px; cursor: pointer; }
+button.secondary { background: white; color: #285744; } button:disabled { opacity: .55; cursor: wait; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.filters { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; } .filters label { flex: 1; min-width: 140px; margin: 0; }
+.table-wrap { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e1e6e2; } th { background: #edf2ee; }
+td button { padding: 5px 8px; margin: 2px; font-size: 12px; }
+#admin { border-top: 1px solid #dce3de; margin-top: 22px; }
+#status { white-space: pre-wrap; overflow-wrap: anywhere; color: #285744; } #status.error { color: #a12e2e; }
+#messages { max-height: 440px; overflow-y: auto; } .message { padding: 12px; margin: 10px 0; border-radius: 5px; background: #edf2ee; white-space: pre-wrap; overflow-wrap: anywhere; } .message.user { background: #e1eae5; margin-left: 12%; } .message.assistant { margin-right: 12%; }
+footer { padding: 15px; text-align: center; color: #65736a; font-size: 13px; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) { .columns, .fields { grid-template-columns: 1fr; } header { align-items: flex-start; flex-direction: column; } main { padding: 10px; } section { padding: 13px; } }

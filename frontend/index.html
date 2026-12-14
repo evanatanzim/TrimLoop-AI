@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrimLoop AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><div><h1>TrimLoop AI</h1><p>Surplus material and procurement assistant</p></div><span id="account">Not signed in</span></header>
+  <main>
+    <div class="notice">Demo factory data and sample policies. Confirm all reuse decisions with your manager.</div>
+    <section>
+      <h2>Workspace</h2>
+      <p>Sign in to view materials and ask the procurement assistant.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <div id="auth" class="columns">
+      <section><h2>Login</h2><form id="login"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Login</button></form></section>
+      <section><h2>Register</h2><form id="register"><label>Full name<input name="full_name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button>Create account</button></form></section>
+    </div>
+    <div id="workspace" hidden>
+      <nav><button type="button" data-page="inventory">Materials</button><button type="button" data-page="assistant">AI assistant</button><button type="button" data-page="profile">Profile</button><button type="button" id="logout" class="secondary">Logout</button></nav>
+      <section id="inventory" class="page">
+        <h2>Surplus materials</h2>
+        <form id="search" class="filters"><label>Search<input name="q" placeholder="Name or material code"></label><label>Category<select name="category"><option value="">All</option><option value="button">Button</option><option value="zipper">Zipper</option><option value="thread">Thread</option><option value="elastic">Elastic</option><option value="label">Label</option><option value="hangtag">Hangtag</option><option value="packaging">Packaging</option></select></label><button>Search</button></form>
+        <p id="inventory-note"></p>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Material</th><th>Specification</th><th>Quantity</th><th>Unit cost (BDT)</th><th>Quality</th><th>Restriction</th><th>Action</th></tr></thead><tbody id="materials"></tbody></table></div>
+        <div id="admin" hidden><h3 id="form-title">Add material</h3><form id="material-form"><div class="fields">
+          <label>Material code<input name="material_code" required></label><label>Name<input name="name" required></label><label>Category<input name="category" required></label><label>Specification<input name="specification" required></label><label>Colour<input name="colour" required></label><label>Quantity<input name="quantity" type="number" min="0" step="any" required></label><label>Unit<select name="unit"><option>pcs</option><option>metre</option><option>cone</option></select></label><label>Unit cost (BDT)<input name="unit_cost" type="number" min="0" step="0.01" required></label><label>Buyer<input name="buyer"></label><label>Ownership<select name="ownership"><option value="factory">Factory</option><option value="buyer">Buyer</option><option value="unknown">Unknown</option></select></label><label>Restriction<select name="restriction"><option value="unknown">Unknown</option><option value="allowed">Allowed</option><option value="restricted">Restricted</option></select></label><label>Quality<select name="quality_status"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label><label>Warehouse location<input name="warehouse_location" required></label><label>Source order<input name="source_order"></label></div><button>Save material</button> <button type="button" id="cancel-edit" class="secondary">Clear form</button></form></div>
+      </section>
+      <section id="assistant" class="page" hidden><h2>AI assistant</h2><p>Ask about existing materials, purchase shortfalls or reuse policies. Confirm approvals with your manager.</p><div id="messages" aria-live="polite"></div><form id="chat"><label>Your question<textarea name="message" maxlength="2000" required placeholder="Do we have reusable black 18L buttons?"></textarea></label><button>Send</button> <button type="button" class="secondary" id="clear-chat">Clear chat</button></form></section>
+      <section id="profile" class="page" hidden><h2>Profile</h2><p id="profile-name"></p><p id="profile-email"></p><p id="profile-role"></p></section>
+    </div>
+  </main>
+  <footer>TrimLoop AI · Surplus material reuse prototype</footer>
+</body>
+</html>
